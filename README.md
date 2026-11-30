@@ -18,7 +18,7 @@ Seller dashboard for [laukpauk](https://github.com/roysitumorang/laukpauk): a si
   - **Voucher**: codes for a discount on shopping or delivery cost, by buyer group, minimum purchase, quota per buyer, dates and daily hours, with an optional photo.
   - **Promo**: promotion codes with a shopping discount, quota per buyer and dates.
   - **Poin didapat** / **Poin dipakai**: points a buyer earns, and may spend, for a range of shopping totals.
-  - **Riwayat poin**: points given to buyers by hand (shopping or referral points), with a reason.
+  - **Riwayat poin**: the points buyers have received (read-only).
   - **Notifikasi**: push notifications to a buyer, written as a draft (with an optional photo) and sent when ready; sent ones can't be changed.
 - **Jadwal Kirim**: delivery plans: the order hours per weekday group, and when those orders can be delivered (same day, next day, the day after) at what interval.
 - **Pengguna**: buyers and sellers. Any seller can deactivate (with a reason) and reactivate buyers; owners also add sellers, edit them (including owner or staff level), set their passwords and deactivate them. Deactivating ends the account's sessions at once.
