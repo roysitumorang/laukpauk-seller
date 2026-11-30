@@ -43,7 +43,7 @@ then open http://localhost:8080 and sign in with a seller account.
 - Sign-in posts to `POST /v1/seller/users/sign_in` (the password is sent base64-encoded, as the backend expects). The returned JWT is kept in `localStorage` until it expires and is sent as `Authorization: Bearer …`. Any 401 signs the seller out and returns to the sign-in page.
 - Pages are hash routes (`#/transactions`, `#/products/:id`, …), so any static host works without rewrite rules.
 - Lists use the backend's pagination; the app numbers pages from 1, the API from 0.
-- Photos are uploaded as `multipart/form-data` with a `photo` field; everything else is JSON.
+- Requests are JSON. A photo is sent after its product or category is saved, as the raw image body of `PUT …/:id/photo` (JPG, PNG or WEBP, up to 4 MB).
 
 ## Layout
 
