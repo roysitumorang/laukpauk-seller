@@ -11,6 +11,12 @@ Seller dashboard for [laukpauk](https://github.com/roysitumorang/laukpauk): a si
   - approve a buyer's cancellation request.
 - **Produk**: add, edit and delete products (with photo, category, ready stock and pinned), and their variants (stock unit, weight, base and selling price, fixed or percentage discount).
 - **Kategori**: add, edit, search and delete product categories, with photo.
+- **Promosi**:
+  - **Banner**: banners for the buyer app's home page, with photo; show or hide each one.
+  - **Voucher**: codes for a discount on shopping or delivery cost, by buyer group, minimum purchase, quota per buyer, dates and daily hours, with an optional photo.
+  - **Promo**: promotion codes with a shopping discount, quota per buyer and dates.
+  - **Poin didapat** / **Poin dipakai**: points a buyer earns, and may spend, for a range of shopping totals.
+- **Jadwal Kirim**: delivery plans: the order hours per weekday group, and when those orders can be delivered (same day, next day, the day after) at what interval.
 - **Pengaturan**: shop, delivery, payment and cancellation, voucher and referral point settings.
 
 Managing seller and buyer accounts is not here yet: the backend has no seller endpoints for users.
@@ -57,5 +63,5 @@ js/auth.js          session storage
 js/router.js        hash router
 js/ui.js            escaping templates, modals, toasts, pagination
 js/format.js        rupiah, dates and durations
-js/pages/*.js       one module per page
+js/pages/*.js       one module per page; crud.js is the shared list-and-form page for the simpler ones
 ```
