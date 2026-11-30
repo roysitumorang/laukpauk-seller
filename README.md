@@ -1,1 +1,61 @@
 # laukpauk-seller
+
+Seller dashboard for [laukpauk](https://github.com/roysitumorang/laukpauk): a single page app in plain HTML and JavaScript, with Bootstrap 5.3 and Font Awesome 7 from jsDelivr. There is no build step and no dependency to install.
+
+## What sellers can do
+
+- **Transaksi**: list orders by status, search by code, filter by date, and open an order to
+  - process a paid order, lowering item quantities with a revision note (the refund is worked out by the backend),
+  - ship a processed order with the actual delivery cost,
+  - complete a shipped order,
+  - approve a buyer's cancellation request.
+- **Produk**: add, edit and delete products (with photo, category, ready stock and pinned), and their variants (stock unit, weight, base and selling price, fixed or percentage discount).
+- **Kategori**: add, edit, search and delete product categories, with photo.
+- **Pengaturan**: shop, delivery, payment and cancellation, voucher and referral point settings.
+
+Managing seller and buyer accounts is not here yet: the backend has no seller endpoints for users.
+
+## Configuration
+
+Edit `config.js`:
+
+```js
+window.APP_CONFIG = Object.freeze({
+  apiBaseUrl: 'https://api.example.com',          // laukpauk backend, no trailing slash
+  photoBaseUrl: 'https://api.example.com/images', // where the backend serves PHOTO_DIRECTORY
+});
+```
+
+If the app is served from a different origin than the backend, the backend must allow it through CORS. `index.html` carries a Content Security Policy; widen `connect-src` and `img-src` there if you lock them down to your own hosts.
+
+## Running locally
+
+Serve the folder with any static file server, for example:
+
+```sh
+python3 -m http.server 8080
+```
+
+then open http://localhost:8080 and sign in with a seller account.
+
+## How it works
+
+- Sign-in posts to `POST /v1/seller/users/sign_in` (the password is sent base64-encoded, as the backend expects). The returned JWT is kept in `localStorage` until it expires and is sent as `Authorization: Bearer …`. Any 401 signs the seller out and returns to the sign-in page.
+- Pages are hash routes (`#/transactions`, `#/products/:id`, …), so any static host works without rewrite rules.
+- Lists use the backend's pagination; the app numbers pages from 1, the API from 0.
+- Photos are uploaded as `multipart/form-data` with a `photo` field; everything else is JSON.
+
+## Layout
+
+```
+index.html          page shell, navbar, CSP
+config.js           deployment settings
+css/app.css         small additions to Bootstrap
+js/app.js           routes and start-up
+js/api.js           fetch wrapper for the backend's response envelope
+js/auth.js          session storage
+js/router.js        hash router
+js/ui.js            escaping templates, modals, toasts, pagination
+js/format.js        rupiah, dates and durations
+js/pages/*.js       one module per page
+```
