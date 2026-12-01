@@ -53,7 +53,7 @@ then open http://localhost:8080 and sign in with a seller account.
 - Pages are hash routes (`#/transactions`, `#/products/:id`, …), so any static host works without rewrite rules.
 - Lists use the backend's pagination; the app numbers pages from 1, the API from 0.
 - Requests are JSON. A photo is sent after its product or category is saved, as the raw image body of `PUT …/:id/photo` (JPG, PNG or WEBP, up to 4 MB).
-- Category photos are uploaded first (`POST /v1/seller/photos/product_categories`, raw image body); the category is then saved with the returned filename, or with `product_category_default_photo` from the setting when it has none.
+- Photos (products, categories, recipes, banners, vouchers, notifications, sellers) are uploaded first with `POST /v1/seller/photos/<table>` (raw image body); the record is then saved with the returned filename, its current photo, or the setting's `*_default_photo` when it has none (notifications may have none).
 
 ## Layout
 
