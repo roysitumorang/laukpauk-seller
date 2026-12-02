@@ -26,7 +26,7 @@ Seller dashboard for [laukpauk](https://github.com/roysitumorang/laukpauk): a si
 
 ## Configuration
 
-Edit `config.js`:
+Copy `config.js.example` to `config.js` (it is not committed) and edit it:
 
 ```js
 window.APP_CONFIG = Object.freeze({
@@ -59,7 +59,7 @@ then open http://localhost:8080 and sign in with a seller account.
 
 ```
 index.html          page shell, navbar, CSP
-config.js           deployment settings
+config.js.example   deployment settings template (copy to config.js)
 css/app.css         small additions to Bootstrap
 js/app.js           routes and start-up
 js/api.js           fetch wrapper for the backend's response envelope
