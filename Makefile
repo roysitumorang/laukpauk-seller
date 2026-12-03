@@ -11,6 +11,7 @@ minify:
 	@$(MINIFY) -o $(DIST)/index.html index.html
 	@$(MINIFY) -r -o $(DIST)/ css js
 	@cp -r vendor $(DIST)/vendor
+	@$(MINIFY) -o $(DIST)/firebase-messaging-sw.js firebase-messaging-sw.js
 	@cp config.js $(DIST)/config.js
 	@echo "minified into $(DIST)/"
 

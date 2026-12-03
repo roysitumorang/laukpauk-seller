@@ -1,6 +1,6 @@
 # laukpauk-seller
 
-Seller dashboard for [laukpauk](https://github.com/roysitumorang/laukpauk): a single page app in plain HTML and JavaScript, with Bootstrap 5.3.9 and Font Awesome Free 7.3.1 kept in `vendor/`, so it runs without internet access. There is no build step and no dependency to install.
+Seller dashboard for [laukpauk](https://github.com/roysitumorang/laukpauk): a single page app in plain HTML and JavaScript, with Bootstrap 5.3.9, Font Awesome Free 7.3.1 and the Firebase JS SDK 13.4.0 kept in `vendor/`, so it runs without internet access (push notifications still need it). There is no build step and no dependency to install.
 
 ## What sellers can do
 
@@ -37,6 +37,12 @@ window.APP_CONFIG = Object.freeze({
 
 If the app is served from a different origin than the backend, the backend must allow it through CORS. `index.html` carries a Content Security Policy; widen `connect-src` and `img-src` there if you lock them down to your own hosts.
 
+## Push notifications
+
+After sign-in the app asks for notification permission, registers `firebase-messaging-sw.js` and registers the browser with Firebase Cloud Messaging by its Firebase Installation ID (FID). The FID is sent to `POST /v1/seller/notification_targets` as `{"fid": "…"}`, and again on every sign-in, so the browser follows whichever seller is signed in. A notification that arrives while the app is open shows as a toast; otherwise the service worker shows it.
+
+The Firebase web config and the VAPID key live in `config.js` (`firebase`, `vapidKey`); leave `firebase` out to turn push off. Push needs HTTPS (or `localhost`), and browsers don't support it in private windows. Safari only shows the permission prompt after a click, so there it may never appear.
+
 ## Running locally
 
 Serve the folder with any static file server, for example:
@@ -61,8 +67,10 @@ then open http://localhost:8080 and sign in with a seller account.
 index.html          page shell, navbar, CSP
 config.js.example   deployment settings template (copy to config.js)
 css/app.css         small additions to Bootstrap
-vendor/             Bootstrap (CSS, JS bundle) and Font Awesome (CSS, web fonts), minified, with their licenses
+vendor/             Bootstrap (CSS, JS bundle), Font Awesome (CSS, web fonts) and Firebase (app, messaging), minified, with their licenses
+firebase-messaging-sw.js  service worker that shows push notifications while the app is closed
 js/app.js           routes and start-up
+js/push.js          Firebase Cloud Messaging registration
 js/api.js           fetch wrapper for the backend's response envelope
 js/auth.js          session storage
 js/router.js        hash router
