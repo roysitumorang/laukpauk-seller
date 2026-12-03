@@ -39,7 +39,7 @@ If the app is served from a different origin than the backend, the backend must 
 
 ## Push notifications
 
-After sign-in the app asks for notification permission, registers `firebase-messaging-sw.js` and registers the browser with Firebase Cloud Messaging by its Firebase Installation ID (FID). The FID is sent to `POST /v1/seller/notification_targets` as `{"fid": "…"}`, and again on every sign-in, so the browser follows whichever seller is signed in. A notification that arrives while the app is open shows as a toast; otherwise the service worker shows it.
+After sign-in the app asks for notification permission, registers `firebase-messaging-sw.js` and registers the browser with Firebase Cloud Messaging by its Firebase Installation ID (FID). The FID (from `getId()` and again from `onRegistered`) is sent to `POST /v1/seller/notification_targets` as `{"fid": "…"}` on every sign-in, so the browser follows whichever seller is signed in. A notification that arrives while the app is open shows as a toast; otherwise the service worker shows it.
 
 The Firebase web config and the VAPID key live in `config.js` (`firebase`, `vapidKey`); leave `firebase` out to turn push off. Push needs HTTPS (or `localhost`), and browsers don't support it in private windows. Safari only shows the permission prompt after a click, so there it may never appear.
 
@@ -67,7 +67,7 @@ then open http://localhost:8080 and sign in with a seller account.
 index.html          page shell, navbar, CSP
 config.js.example   deployment settings template (copy to config.js)
 css/app.css         small additions to Bootstrap
-vendor/             Bootstrap (CSS, JS bundle), Font Awesome (CSS, web fonts) and Firebase (app, messaging), minified, with their licenses
+vendor/             Bootstrap (CSS, JS bundle), Font Awesome (CSS, web fonts) and Firebase (app, installations, messaging), minified, with their licenses
 firebase-messaging-sw.js  service worker that shows push notifications while the app is closed
 js/app.js           routes and start-up
 js/push.js          Firebase Cloud Messaging registration
