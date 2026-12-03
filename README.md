@@ -39,7 +39,7 @@ If the app is served from a different origin than the backend, the backend must 
 
 ## Push notifications
 
-After sign-in the app asks for notification permission, registers `firebase-messaging-sw.js` and registers the browser with Firebase Cloud Messaging by its Firebase Installation ID (FID). The FID (from `getId()` and again from `onRegistered`) is sent to `POST /v1/seller/notification_targets` as `{"fid": "…"}` on every sign-in, so the browser follows whichever seller is signed in. A notification that arrives while the app is open shows as a toast; otherwise the service worker shows it.
+After sign-in the app asks for notification permission, registers `firebase-messaging-sw.js` and registers the browser with Firebase Cloud Messaging by its Firebase Installation ID (FID). The FID (from `getId()` and again from `onRegistered`) is sent to `POST /v1/seller/notification_targets` as `{"fid": "…"}` on every sign-in, so the browser follows whichever seller is signed in. Signing out removes it with `DELETE /v1/seller/notification_targets/:fid`. A notification that arrives while the app is open shows as a toast; otherwise the service worker shows it.
 
 The Firebase web config and the VAPID key live in `config.js` (`firebase`, `vapidKey`); leave `firebase` out to turn push off. Push needs HTTPS (or `localhost`), and browsers don't support it in private windows. Safari only shows the permission prompt after a click, so there it may never appear.
 
