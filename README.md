@@ -1,6 +1,6 @@
 # laukpauk-seller
 
-Seller dashboard for [laukpauk](https://github.com/roysitumorang/laukpauk): a single page app in plain HTML and JavaScript, with Bootstrap 5.3 and Font Awesome 7 from jsDelivr. There is no build step and no dependency to install.
+Seller dashboard for [laukpauk](https://github.com/roysitumorang/laukpauk): a single page app in plain HTML and JavaScript, with Bootstrap 5.3.9 and Font Awesome Free 7.3.1 kept in `vendor/`, so it runs without internet access. There is no build step and no dependency to install.
 
 ## What sellers can do
 
@@ -52,7 +52,7 @@ then open http://localhost:8080 and sign in with a seller account.
 - Sign-in posts to `POST /v1/seller/users/sign_in` (the password is sent base64-encoded, as the backend expects). The returned JWT is kept in `localStorage` until it expires and is sent as `Authorization: Bearer …`. Any 401 signs the seller out and returns to the sign-in page.
 - Pages are hash routes (`#/transactions`, `#/products/:id`, …), so any static host works without rewrite rules.
 - Lists use the backend's pagination; the app numbers pages from 1, the API from 0.
-- Requests are JSON. A photo is sent after its product or category is saved, as the raw image body of `PUT …/:id/photo` (JPG, PNG or WEBP, up to 4 MB).
+- Requests are JSON.
 - Photos (products, categories, recipes, banners, vouchers, notifications, sellers) are uploaded first with `POST /v1/seller/photos/<table>` (raw image body); the record is then saved with the returned filename, its current photo, or the setting's `*_default_photo` when it has none (notifications may have none).
 
 ## Layout
@@ -61,6 +61,7 @@ then open http://localhost:8080 and sign in with a seller account.
 index.html          page shell, navbar, CSP
 config.js.example   deployment settings template (copy to config.js)
 css/app.css         small additions to Bootstrap
+vendor/             Bootstrap (CSS, JS bundle) and Font Awesome (CSS, web fonts), minified, with their licenses
 js/app.js           routes and start-up
 js/api.js           fetch wrapper for the backend's response envelope
 js/auth.js          session storage

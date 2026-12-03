@@ -10,6 +10,7 @@ minify:
 	@mkdir -p $(DIST)
 	@$(MINIFY) -o $(DIST)/index.html index.html
 	@$(MINIFY) -r -o $(DIST)/ css js
+	@cp -r vendor $(DIST)/vendor
 	@cp config.js $(DIST)/config.js
 	@echo "minified into $(DIST)/"
 
