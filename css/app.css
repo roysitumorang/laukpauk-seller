@@ -86,3 +86,22 @@ body {
 #topbar .nav-link {
   white-space: nowrap;
 }
+
+.code-boxes {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+}
+
+.code-box {
+  text-align: center;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  padding-inline: 0;
+}
+
+.was-validated .code-box:valid,
+.was-validated .code-box:invalid {
+  background-image: none;
+  padding-inline: 0;
+}
