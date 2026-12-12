@@ -30,8 +30,7 @@ Copy `config.js.example` to `config.js` (it is not committed) and edit it:
 
 ```js
 window.APP_CONFIG = Object.freeze({
-  apiBaseUrl: 'https://api.example.com',          // laukpauk backend, no trailing slash
-  photoBaseUrl: 'https://api.example.com/images', // where the backend serves PHOTO_DIRECTORY
+  apiBaseUrl: 'https://api.example.com', // laukpauk backend, no trailing slash
 });
 ```
 
