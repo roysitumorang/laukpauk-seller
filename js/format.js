@@ -6,6 +6,10 @@ const timeFormat = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '
 export const rupiah = (value) => rupiahFormat.format(Number(value) || 0);
 export const number = (value) => numberFormat.format(Number(value) || 0);
 
+// A phone number to show: "—" for none, a deleted account's placeholder ("deleted:<id>") or an order whose details
+// were cleared after the retention period.
+export const phone = (value) => (!value || String(value).startsWith('deleted:') ? '—' : value);
+
 function toDate(value) {
   if (!value) return null;
   const date = new Date(value);

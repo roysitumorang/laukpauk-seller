@@ -1,7 +1,7 @@
 // Buyers' payouts: wallet money they asked to move to their bank account. The seller transfers it, then approves it
 // with the bank's reference, or rejects it with a reason (the amount goes back to the buyer's wallet).
 import { api } from '../api.js';
-import { dateTime, rupiah } from '../format.js';
+import { dateTime, phone, rupiah } from '../format.js';
 import { formModal, html, toast } from '../ui.js';
 import { crudPage } from './crud.js';
 
@@ -31,7 +31,7 @@ export const renderPayouts = crudPage({
   },
   rowName: (p) => `penarikan ${p.buyer_name} ${rupiah(p.amount)}`,
   columns: [
-    { label: 'Pembeli', cell: (p) => html`<div class="fw-medium">${p.buyer_name}</div><div class="text-secondary small">${p.buyer_mobile_phone}</div>` },
+    { label: 'Pembeli', cell: (p) => html`<div class="fw-medium">${p.buyer_name}</div><div class="text-secondary small">${phone(p.buyer_mobile_phone)}</div>` },
     { label: 'Jumlah', className: 'amount', cell: (p) => html`<span class="fw-medium">${rupiah(p.amount)}</span>` },
     {
       label: 'Rekening tujuan',

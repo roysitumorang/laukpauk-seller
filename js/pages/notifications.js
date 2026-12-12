@@ -1,6 +1,6 @@
 // Push notifications from sellers to buyers: written as drafts (with an optional photo), then sent.
 import { api } from '../api.js';
-import { dateTime } from '../format.js';
+import { dateTime, phone } from '../format.js';
 import { html, photo, runAction, confirmDialog } from '../ui.js';
 import { buyerPickerField, buyerLabel, wireBuyerPicker } from './buyer-picker.js';
 import { crudPage } from './crud.js';
@@ -32,7 +32,7 @@ export const renderNotifications = crudPage({
   columns: [
     { label: '', className: 'col-thumb', cell: (n) => (n.photo_url ? photo(n.photo_url, n.subject) : '') },
     { label: 'Pesan', cell: (n) => html`<div class="fw-medium">${n.subject}</div><div class="text-secondary small">${n.body}</div>` },
-    { label: 'Untuk', cell: (n) => (n.recipient ? html`${n.recipient.name}<div class="text-secondary small">${n.recipient.mobile_phone}</div>` : '–') },
+    { label: 'Untuk', cell: (n) => (n.recipient ? html`${n.recipient.name}<div class="text-secondary small">${phone(n.recipient.mobile_phone)}</div>` : '–') },
     { label: 'Status', cell: status },
   ],
   rowActions: (n) => (n.queued_at ? '' : html`<button class="btn btn-sm btn-outline-success" data-action="send" data-id="${n.id}" type="button" aria-label="Kirim ${n.subject}">

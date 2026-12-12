@@ -1,6 +1,7 @@
 // A search box with a select of matching active buyers, for forms that address a buyer (notifications, points).
 import { api } from '../api.js';
 import { debounce, html } from '../ui.js';
+import { phone } from '../format.js';
 
 export function buyerPickerField({ name = 'user_id', label = 'Pembeli', selected }) {
   return html`<div class="col-12">
@@ -13,7 +14,7 @@ export function buyerPickerField({ name = 'user_id', label = 'Pembeli', selected
   </div>`;
 }
 
-export const buyerLabel = (u) => `${u.name}${u.username ? ` (@${u.username})` : ''} · ${u.mobile_phone}`;
+export const buyerLabel = (u) => `${u.name}${u.username ? ` (@${u.username})` : ''} · ${phone(u.mobile_phone)}`;
 
 export function wireBuyerPicker(form) {
   const search = form.querySelector('#buyerSearch');

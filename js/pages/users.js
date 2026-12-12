@@ -2,7 +2,7 @@
 import { api, ApiError } from '../api.js';
 import { encodePassword, getSession } from '../auth.js';
 import { startPush, stopPush } from '../push.js';
-import { dateTime, number } from '../format.js';
+import { dateTime, number, phone } from '../format.js';
 import { currentQuery, setQuery } from '../router.js';
 import {
   $, confirmDialog, debounce, formModal, formValues, html, loading, mount, onPageClick, pageError, pagination, photo,
@@ -75,7 +75,7 @@ export async function renderUsers(params, query, isCurrent) {
             <td class="col-thumb">${photo(u.photo_url, u.name)}</td>
             <td><div class="fw-medium">${u.name}${u.id === me ? html` <span class="badge text-bg-light border">Anda</span>` : ''}</div>
               <div class="text-secondary small">${u.username ? `@${u.username}` : ''}</div></td>
-            <td><div>${u.mobile_phone}${u.mobile_phone_confirmed_at ? '' : html` <span class="badge text-bg-warning">Belum dikonfirmasi</span>`}</div></td>
+            <td><div>${phone(u.mobile_phone)}${u.mobile_phone_confirmed_at || u.status === 'deleted' ? '' : html` <span class="badge text-bg-warning">Belum dikonfirmasi</span>`}</div></td>
             ${sellers
               ? html`<td>${u.user_level === 'owner' ? 'Pemilik' : 'Staf'}</td>`
               : html`<td class="amount">${number(u.points ?? 0)}</td><td class="amount">${number(u.wallet ?? 0)}</td>`}

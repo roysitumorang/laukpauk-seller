@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { dateTime, fromDate, number, rupiah } from '../format.js';
+import { dateTime, fromDate, number, phone, rupiah } from '../format.js';
 import { currentQuery, navigate, setQuery } from '../router.js';
 import {
   $, $$, confirmDialog, debounce, formModal, html, loading, mount, onPageClick, pageError, pagination, photo, raw,
@@ -120,7 +120,7 @@ export async function renderTransactions(_params, query, isCurrent) {
             <tbody>${rows.map((t) => html`<tr class="cursor-pointer" data-open="${t.id}">
               <td><a class="fw-medium text-decoration-none" href="#/transactions/${t.id}">${t.reference_number}</a></td>
               <td class="text-nowrap small">${dateTime(t.created_at)}</td>
-              <td>${t.recipient_name}<div class="text-secondary small">${t.recipient_mobile_phone}</div></td>
+              <td>${t.recipient_name}<div class="text-secondary small">${phone(t.recipient_mobile_phone)}</div></td>
               <td class="text-nowrap small">${dateTime(t.delivery_datetime)}</td>
               <td class="amount">${rupiah(totalOf(t))}</td>
               <td>${statusBadges(t)}</td></tr>`)}</tbody></table></div>`}
@@ -266,7 +266,7 @@ export async function renderTransaction({ id }, _query, isCurrent) {
           <div class="card-header bg-body"><h2 class="h5 mb-0">Pengiriman</h2></div>
           <div class="card-body small">
             <p class="mb-2"><i class="fa-solid fa-user me-2 text-secondary"></i>${t.recipient_name}<br>
-              <i class="fa-solid fa-phone me-2 text-secondary"></i>${t.recipient_mobile_phone}</p>
+              <i class="fa-solid fa-phone me-2 text-secondary"></i>${phone(t.recipient_mobile_phone)}</p>
             <p class="mb-2"><i class="fa-solid fa-location-dot me-2 text-secondary"></i>${t.delivery_street_address}
               ${t.delivery_street_address_note ? html`<br><span class="text-secondary">${t.delivery_street_address_note}</span>` : ''}</p>
             <p class="mb-2"><i class="fa-solid fa-clock me-2 text-secondary"></i>${dateTime(t.delivery_datetime)}</p>
