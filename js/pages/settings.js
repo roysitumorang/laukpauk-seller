@@ -139,8 +139,9 @@ export async function renderSettings(_params, _query, isCurrent) {
           </div>
         </div>`)}
 
-      ${section('Voucher & poin', 'fa-gift', html`
+      ${section('Voucher, hadiah & poin', 'fa-gift', html`
         ${toggle('voucher_enabled', 'Voucher aktif', s.voucher_enabled)}
+        ${toggle('gift_enabled', 'Hadiah aktif', s.gift_enabled, html`Keranjang yang mencapai minimal belanja dapat <a href="#/gifts">hadiah</a> terlama yang berlaku, dan hadiahnya ikut ke pesanan.`)}
         <div class="row g-3 mb-3">
           ${numberField('points_accumulation_window_in_days', 'Masa kumpul poin belanja', s.points_accumulation_window_in_days, { suffix: 'hari' })}
         </div>
@@ -260,6 +261,7 @@ function collect(form, current) {
     transaction_auto_cancellation_window_min: autoCancellation ? fromDatetimeLocal(f.transaction_auto_cancellation_window_min.value) : current.transaction_auto_cancellation_window_min,
     transaction_auto_cancellation_window_max: autoCancellation ? fromDatetimeLocal(f.transaction_auto_cancellation_window_max.value) : current.transaction_auto_cancellation_window_max,
     voucher_enabled: f.voucher_enabled.checked,
+    gift_enabled: f.gift_enabled.checked,
     points_accumulation_window_in_days: Number(f.points_accumulation_window_in_days.value),
     referral_points_enabled: referral,
     referral_points_minimum_shopping_cost: referral ? Number(f.referral_points_minimum_shopping_cost.value) : current.referral_points_minimum_shopping_cost,

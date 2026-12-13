@@ -276,6 +276,14 @@ export async function renderTransaction({ id }, _query, isCurrent) {
             ${t.buyer_note ? html`<p class="mb-0"><i class="fa-regular fa-comment me-2 text-secondary"></i>${t.buyer_note}</p>` : ''}
           </div>
         </div>
+        ${t.gift_name ? html`<div class="card shadow-sm mb-4">
+          <div class="card-header bg-body"><h2 class="h5 mb-0">Hadiah</h2></div>
+          <div class="card-body small d-flex gap-3 align-items-start">
+            ${t.gift_photo_url ? photo(t.gift_photo_url, t.gift_name) : html`<i class="fa-solid fa-gift fa-2x text-secondary"></i>`}
+            <div><div class="fw-medium">${t.gift_name}</div><div class="text-secondary">${t.gift_description ?? ''}</div>
+              <div class="mt-1">Sertakan hadiah ini di pesanan.</div></div>
+          </div>
+        </div>` : ''}
         <div class="card shadow-sm">
           <div class="card-header bg-body"><h2 class="h5 mb-0">Riwayat</h2></div>
           <div class="card-body">${timeline(t)}</div>
