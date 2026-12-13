@@ -93,3 +93,10 @@ body {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.15em;
 }
+
+/* the voucher form's product search results, over the fields below it */
+.excluded-results {
+  z-index: 10;
+  max-height: 16rem;
+  overflow-y: auto;
+}
