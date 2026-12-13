@@ -56,7 +56,8 @@ export const renderSearchMisses = crudPage({
   noun: 'Pencarian',
   readOnly: true,
   header: () => html`${tabs('misses')}<p class="text-secondary small">Kata yang dicari pembeli tetapi tidak menemukan produk.
-    Tambahkan produknya, atau jadikan kata itu sinonim dari kata yang sudah ada di nama produk.</p>`,
+    Tambahkan produknya, atau jadikan kata itu sinonim dari kata yang sudah ada di nama produk.
+    Kata yang tidak dicari lagi selama 90 hari dihapus otomatis.</p>`,
   rowName: (m) => m.keyword,
   columns: [
     { label: 'Kata dicari', cell: (m) => html`<span class="fw-medium">${m.keyword}</span>` },
