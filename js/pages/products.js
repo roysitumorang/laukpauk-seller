@@ -214,12 +214,12 @@ export async function renderProduct({ id }, _query, isCurrent) {
         ${variants.length === 0
           ? html`<p class="text-secondary text-center py-3 mb-0">Belum ada varian. Pembeli baru bisa memesan setelah ada varian.</p>`
           : html`<div class="table-responsive"><table class="table mb-0">
-            <thead><tr><th>Satuan</th><th class="amount">Berat</th><th class="amount">Harga dasar</th><th class="amount">Harga jual</th>
+            <thead><tr><th>Satuan</th><th class="amount">Berat</th><th class="amount">Harga modal</th><th class="amount">Harga jual</th>
               <th>Diskon</th><th class="amount">Harga diskon</th><th class="table-actions"></th></tr></thead>
             <tbody>${variants.map((v) => html`<tr>
               <td class="fw-medium">${v.stock_unit}${v.description ? html`<div class="text-secondary small">${v.description}</div>` : ''}</td>
               <td class="amount">${number(v.weight_in_grams)} g</td>
-              <td class="amount">${rupiah(v.base_price)}</td>
+              <td class="amount">${rupiah(v.cost_price)}</td>
               <td class="amount">${rupiah(v.selling_price)}</td>
               <td>${discountText(v)}</td>
               <td class="amount">${v.discount_amount ? rupiah(v.sale_price || v.selling_price - v.discount_amount) : '–'}</td>
@@ -275,14 +275,14 @@ function variantForm(product, variant) {
           <div class="invalid-feedback">Minimal 1 gram.</div>
         </div>
         <div class="col-sm-6">
-          <label class="form-label" for="variantBasePrice">Harga dasar (Rp)</label>
-          <input class="form-control" id="variantBasePrice" name="base_price" type="number" min="1" step="1" required value="${variant?.base_price ?? ''}">
+          <label class="form-label" for="variantCostPrice">Harga modal (Rp)</label>
+          <input class="form-control" id="variantCostPrice" name="cost_price" type="number" min="1" step="1" required value="${variant?.cost_price ?? ''}">
           <div class="invalid-feedback">Minimal Rp1.</div>
         </div>
         <div class="col-sm-6">
           <label class="form-label" for="variantSellingPrice">Harga jual (Rp)</label>
           <input class="form-control" id="variantSellingPrice" name="selling_price" type="number" min="1" step="1" required value="${variant?.selling_price ?? ''}">
-          <div class="invalid-feedback">Minimal Rp1, dan tidak kurang dari harga dasar.</div>
+          <div class="invalid-feedback">Minimal Rp1, dan tidak kurang dari harga modal.</div>
         </div>
         <div class="col-sm-4">
           <label class="form-label" for="variantDiscountType">Jenis diskon</label>
@@ -308,9 +308,9 @@ function variantForm(product, variant) {
       </div>`,
     onOpen: (form) => {
       const check = () => {
-        const base = Number(form.base_price.value);
+        const cost = Number(form.cost_price.value);
         const selling = Number(form.selling_price.value);
-        form.selling_price.setCustomValidity(base && selling && selling < base ? 'kurang dari harga dasar' : '');
+        form.selling_price.setCustomValidity(cost && selling && selling < cost ? 'kurang dari harga modal' : '');
         const rate = Number(form.discount_rate.value);
         const percentage = Number(form.discount_type.value) === DISCOUNT_PERCENTAGE;
         let message = '';
