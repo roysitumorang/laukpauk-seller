@@ -1,5 +1,5 @@
 import { ApiError } from './api.js';
-import { $, html } from './ui.js';
+import { $, html, toast } from './ui.js';
 
 // how often to ask whether the code came from the account's WhatsApp (or Telegram)
 const POLL_MS = 2000;
@@ -49,6 +49,15 @@ export async function waitForWhatsappCode(root, otp, poll) {
   icon.classList.remove(...Object.values(MESSAGING_APPS).map((a) => a.icon));
   icon.classList.add(app.icon);
   for (const name of panel.querySelectorAll('.messaging-app')) name.textContent = app.name;
+  // Telegram: the code is copied too, to paste in the chat when Telegram drops it from the link
+  link.onclick = otp.channel === 'telegram'
+    ? () => {
+      navigator.clipboard?.writeText(otp.code).then(
+        () => toast('Kode disalin. Jika bot tidak membalas, tempel kodenya di chat.'),
+        () => {},
+      );
+    }
+    : null;
   $('.whatsapp-code-until', panel).textContent = until.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
   panel.classList.remove('d-none');
   // each code gets its own loop; a newer code shown in the panel ends this one
