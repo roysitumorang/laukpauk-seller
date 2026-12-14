@@ -1,7 +1,13 @@
 MINIFY ?= minify
 DIST   ?= dist
+# the Go server (main.go): `make run` builds it, stops the running one and starts it in the background
+BIN    ?= laukpauk-seller
+ADDR   ?= 127.0.0.1:3001
+DIR    ?= .
+PID    ?= .server.pid
+LOG    ?= server.log
 
-.PHONY: minify clean
+.PHONY: minify clean build run stop
 
 minify:
 	@command -v $(MINIFY) >/dev/null || { echo "minify not found; install it with: go install github.com/tdewolff/minify/v2/cmd/minify@latest"; exit 1; }
@@ -17,3 +23,24 @@ minify:
 
 clean:
 	@rm -rf $(DIST)
+
+build:
+	@go build -o $(BIN) .
+
+# build, stop the running server, start the new one detached (it outlives the terminal); output goes to $(LOG)
+run: build stop
+	@nohup ./$(BIN) -addr $(ADDR) -dir $(DIR) >> $(LOG) 2>&1 & echo $$! > $(PID)
+	@sleep 1
+	@if kill -0 $$(cat $(PID)) 2>/dev/null; then \
+		echo "running on $(ADDR), pid $$(cat $(PID)), log $(LOG)"; \
+	else \
+		echo "failed to start:"; tail -n 20 $(LOG); rm -f $(PID); exit 1; \
+	fi
+
+stop:
+	@if [ -f $(PID) ] && kill -0 $$(cat $(PID)) 2>/dev/null; then \
+		kill $$(cat $(PID)); \
+		while kill -0 $$(cat $(PID)) 2>/dev/null; do sleep 0.2; done; \
+		echo "stopped pid $$(cat $(PID))"; \
+	fi
+	@rm -f $(PID)

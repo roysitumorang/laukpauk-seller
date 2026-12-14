@@ -44,13 +44,18 @@ The Firebase web config and the VAPID key live in `config.js` (`firebase`, `vapi
 
 ## Running locally
 
-Serve the folder with any static file server, for example:
+With Go installed, `make run` builds the small server in `main.go` (standard library only), stops the one already running and starts the new one in the background, where it keeps running after you log out:
 
 ```sh
-python3 -m http.server 8080
+make run                                   # 127.0.0.1:3001, serving this folder
+make run ADDR=127.0.0.1:8080               # another port
+make run DIR=dist                          # the minified build (make minify first)
+make stop
 ```
 
-then open http://localhost:8080 and sign in with a seller account.
+Output goes to `server.log`. The server only serves the app's own files (`index.html`, `config.js`, `firebase-messaging-sw.js`, `css/`, `js/`, `vendor/`), so the repo folder can be served as it is. It sets cache headers: the service worker is never cached, `vendor/` for 30 days, everything else is revalidated so a deploy shows at once. Any other static file server works too, e.g. `python3 -m http.server 8080`.
+
+Then open http://localhost:3001 (or through nginx) and sign in with a seller account.
 
 ## How it works
 
