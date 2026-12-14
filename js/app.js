@@ -3,6 +3,7 @@ import { clearSession, getSession, isSignedIn, updateUser } from './auth.js';
 import { currentPath, fallback, guard, navigate, route, start } from './router.js';
 import { $, $$, html, mount, toast } from './ui.js';
 import { renderLogin } from './pages/login.js';
+import { renderDashboard } from './pages/dashboard.js';
 import { renderTransactions, renderTransaction } from './pages/transactions.js';
 import { renderProducts, renderProduct } from './pages/products.js';
 import { renderCategories } from './pages/categories.js';
@@ -64,7 +65,7 @@ guard((path) => {
     return false;
   }
   if (signedIn && (path === '/login' || path === '/unlock' || path === '/password_reset' || path === '/')) {
-    navigate('/transactions', { replace: true });
+    navigate('/dashboard', { replace: true });
     return false;
   }
   // a new account, or a number the owner changed, is confirmed before anything else
@@ -85,6 +86,7 @@ guard((path) => {
 route('/login', renderLogin);
 route('/unlock', renderUnlock);
 route('/password_reset', renderPasswordReset);
+route('/dashboard', renderDashboard);
 route('/transactions', renderTransactions);
 route('/transactions/:id', renderTransaction);
 route('/products', renderProducts);

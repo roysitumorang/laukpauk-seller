@@ -100,3 +100,11 @@ body {
   max-height: 16rem;
   overflow-y: auto;
 }
+
+/* Dashboard chart (js/pages/dashboard.js) */
+.dashboard-chart { width: 100%; height: auto; display: block; }
+.dashboard-chart .bar { fill: var(--bs-success); }
+.dashboard-chart .bar:hover, .dashboard-chart .bar-negative:hover { opacity: .75; }
+.dashboard-chart .bar-negative { fill: var(--bs-danger); }
+.dashboard-chart .axis { stroke: var(--bs-border-color); }
+.dashboard-chart .bar-label { font-size: 11px; fill: var(--bs-secondary-color); }

@@ -23,14 +23,14 @@ function toggle(name, label, checked, help = '') {
     ${help ? html`<div class="form-text mt-0">${help}</div>` : ''}</div>`;
 }
 
-function numberField(name, label, value, { min = 0, step = 1, suffix = '', prefix = '', help = '', col = 'col-md-6' } = {}) {
+function numberField(name, label, value, { min = 0, max = '', step = 1, suffix = '', prefix = '', help = '', col = 'col-md-6' } = {}) {
   return html`<div class="${col}">
     <label class="form-label" for="${name}">${label}</label>
     <div class="input-group has-validation">
       ${prefix ? html`<span class="input-group-text">${prefix}</span>` : ''}
-      <input class="form-control" type="number" id="${name}" name="${name}" min="${min}" step="${step}" required value="${value ?? 0}">
+      <input class="form-control" type="number" id="${name}" name="${name}" min="${min}" max="${max}" step="${step}" required value="${value ?? 0}">
       ${suffix ? html`<span class="input-group-text">${suffix}</span>` : ''}
-      <div class="invalid-feedback">Nilai minimal ${min}.</div>
+      <div class="invalid-feedback">Nilai minimal ${min}${max ? html`, maksimal ${max}` : ''}.</div>
     </div>
     ${help ? html`<div class="form-text">${help}</div>` : ''}</div>`;
 }
@@ -105,6 +105,7 @@ export async function renderSettings(_params, _query, isCurrent) {
           </div>
           <div class="col-12">${toggle('otp_required_for_login', `Wajib kode ${s.messaging_channel === 'telegram' ? 'Telegram' : 'WhatsApp'} saat masuk (penjual & pembeli)`, s.otp_required_for_login)}</div>
           ${numberField('deleted_mobile_phone_block_in_days', 'Blokir nomor HP akun yang dihapus', s.deleted_mobile_phone_block_in_days, { suffix: 'hari', help: 'Selama ini, nomor HP pembeli yang menghapus akunnya tidak bisa dipakai mendaftar lagi. 0 = tidak diblokir.' })}
+          ${numberField('best_selling_products_count', 'Produk terlaris di dashboard', s.best_selling_products_count ?? 10, { min: 1, max: 50, suffix: 'produk', help: html`Jumlah produk di tabel "Produk terlaris" pada <a href="#/dashboard">dashboard</a>.` })}
         </div>`)}
 
       ${section('Pengiriman', 'fa-truck', html`
@@ -257,6 +258,7 @@ function collect(form, current) {
     vacation_end_date: vacation ? fromDatetimeLocal(f.vacation_end_date.value) : null,
     otp_required_for_login: f.otp_required_for_login.checked,
     deleted_mobile_phone_block_in_days: Number(f.deleted_mobile_phone_block_in_days.value),
+    best_selling_products_count: Number(f.best_selling_products_count.value),
     delivery_origin_latitude: f.delivery_origin_latitude.value.trim(),
     delivery_origin_longitude: f.delivery_origin_longitude.value.trim(),
     delivery_cost_per_km: Number(f.delivery_cost_per_km.value),
