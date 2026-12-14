@@ -47,8 +47,9 @@ The Firebase web config and the VAPID key live in `config.js` (`firebase`, `vapi
 With Go installed, `make run` builds the small server in `main.go` (standard library only), stops the one already running and starts the new one in the background, where it keeps running after you log out:
 
 ```sh
-make run                                   # 127.0.0.1:3001, serving this folder
-make run ADDR=127.0.0.1:8080               # another port
+cp .env.sample .env                        # once: PORT=3001
+make run                                   # 127.0.0.1:$PORT from .env, serving this folder
+make run PORT=8080                         # another port, this time only
 make run DIR=dist                          # the minified build (make minify first)
 make stop
 ```

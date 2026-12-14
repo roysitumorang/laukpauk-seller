@@ -3,3 +3,4 @@ config.js
 laukpauk-seller
 .server.pid
 server.log
+.env

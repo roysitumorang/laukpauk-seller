@@ -1,8 +1,11 @@
 MINIFY ?= minify
 DIST   ?= dist
-# the Go server (main.go): `make run` builds it, stops the running one and starts it in the background
+# the Go server (main.go): `make run` builds it, stops the running one and starts it in the background, on PORT
+# from .env (copy .env.sample); `make run PORT=4001` overrides it
+-include .env
+PORT   ?= 3001
 BIN    ?= laukpauk-seller
-ADDR   ?= 127.0.0.1:3001
+ADDR   ?= 127.0.0.1:$(PORT)
 DIR    ?= .
 PID    ?= .server.pid
 LOG    ?= server.log
