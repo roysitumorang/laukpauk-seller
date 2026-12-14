@@ -1,8 +1,44 @@
-import { ApiError } from './api.js';
+import { ApiError, apiUrl } from './api.js';
 import { $, html, toast } from './ui.js';
 
-// how often to ask whether the code came from the account's WhatsApp (or Telegram)
+// how often to ask whether the code came from the account's WhatsApp (or Telegram) when its event stream can't be
+// opened, and while it is open (the stream says at once when the code came; asking now and then covers a lost event)
 const POLL_MS = 2000;
+const STREAM_POLL_MS = 15000;
+
+// codeEvents opens the code's event stream (GET /v1/events/codes/:challenge): wait(ms) resolves after ms, or at once
+// when the stream says the code is no longer waiting; live tells whether the stream is open. A backend without it
+// (404) or a browser without EventSource leaves it closed, so the panel just asks every POLL_MS.
+function codeEvents(challenge) {
+  let wake = null;
+  let live = false;
+  let source = null;
+  if (window.EventSource) {
+    source = new EventSource(apiUrl(`/v1/events/codes/${encodeURIComponent(challenge)}`));
+    source.onopen = () => { live = true; };
+    source.onerror = () => { live = false; };
+    source.addEventListener('code', (event) => {
+      live = true;
+      let state = 'waiting';
+      try { state = JSON.parse(event.data).state; } catch { /* asked anyway below */ }
+      if (state !== 'waiting') {
+        source.close();
+        live = false;
+        wake?.();
+      }
+    });
+  }
+  return {
+    get live() { return live; },
+    wait(ms) {
+      return new Promise((resolve) => {
+        const timer = setTimeout(() => { wake = null; resolve(); }, ms);
+        wake = () => { clearTimeout(timer); wake = null; resolve(); };
+      });
+    },
+    close() { source?.close(); },
+  };
+}
 
 // the app a code is sent from: the backend's channel (MESSAGING_CHANNEL), WhatsApp unless it says telegram
 const MESSAGING_APPS = {
@@ -64,16 +100,22 @@ export async function waitForWhatsappCode(root, otp, poll) {
   const shown = otp.challenge;
   panel.dataset.challenge = shown;
   const showing = () => panel.isConnected && !panel.classList.contains('d-none') && panel.dataset.challenge === shown;
-  while (showing()) {
-    if (Date.now() >= until.getTime()) throw new ApiError(410, 'code expired');
-    try {
-      const answer = await poll();
-      if (!showing()) return null;
-      if (answer.status !== 202) return answer;
-    } catch (error) {
-      if (error.status !== 0) throw error;
+  const events = codeEvents(shown);
+  try {
+    while (showing()) {
+      if (Date.now() >= until.getTime()) throw new ApiError(410, 'code expired');
+      try {
+        const answer = await poll();
+        if (!showing()) return null;
+        if (answer.status !== 202) return answer;
+      } catch (error) {
+        if (error.status !== 0) throw error;
+      }
+      // not past the code's expiry, which is told at once
+      await events.wait(Math.max(0, Math.min(events.live ? STREAM_POLL_MS : POLL_MS, until.getTime() - Date.now())));
     }
-    await new Promise((resolve) => setTimeout(resolve, POLL_MS));
+    return null;
+  } finally {
+    events.close();
   }
-  return null;
 }

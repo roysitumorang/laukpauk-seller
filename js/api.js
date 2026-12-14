@@ -4,6 +4,11 @@ import { getToken } from './auth.js';
 
 const BASE_URL = (window.APP_CONFIG?.apiBaseUrl ?? '').replace(/\/+$/, '');
 
+// apiUrl is the backend's full address of path, for what doesn't go through request() (an EventSource)
+export function apiUrl(path) {
+  return new URL(BASE_URL + path, window.location.href).toString();
+}
+
 export class ApiError extends Error {
   // data: the error envelope's data, when it carries some (e.g. the orders blocking a deactivation)
   constructor(status, message, data = null) {
