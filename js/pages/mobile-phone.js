@@ -4,7 +4,7 @@ import { navigate } from '../router.js';
 import { $, alertBox, errorMessage, html, mount, setBusy, toast } from '../ui.js';
 import { hideWhatsappCode, waitForWhatsappCode, whatsappCodeHtml } from '../whatsapp-code.js';
 
-const EXPIRED = 'Kode sudah kedaluwarsa sebelum pesan WhatsApp Anda kami terima. Pastikan dikirim dari nomor HP yang benar, lalu minta kode baru.';
+const EXPIRED = 'Kode sudah kedaluwarsa sebelum pesan Anda kami terima. Pastikan dikirim dari nomor HP yang benar, lalu minta kode baru.';
 
 // The signed-in seller's mobile phone: confirming it (a new account, or a number the owner changed, must be confirmed
 // before anything else) and changing it, both with a code sent from WhatsApp.
@@ -24,15 +24,15 @@ export async function renderMobilePhone(_params, query) {
                 ? html`<span class="badge text-bg-success ms-1">Terkonfirmasi</span>`
                 : html`<span class="badge text-bg-warning ms-1">Belum dikonfirmasi</span>`}</p>
             ${confirmed ? '' : html`
-              <p class="small text-secondary mb-3">Konfirmasi nomor HP ini dengan mengirim kode dari WhatsApp-nya sebelum melanjutkan.</p>
-              <button class="btn btn-success" type="button" id="confirmPhone"><i class="fa-brands fa-whatsapp me-1"></i>Konfirmasi nomor HP</button>
+              <p class="small text-secondary mb-3">Konfirmasi nomor HP ini dengan mengirim kode dari WhatsApp atau Telegram-nya sebelum melanjutkan.</p>
+              <button class="btn btn-success" type="button" id="confirmPhone"><i class="fa-solid fa-mobile-screen me-1"></i>Konfirmasi nomor HP</button>
               <div class="mt-3" id="confirmCode">${whatsappCodeHtml()}</div>`}
           </div>
         </div>
         <div class="card shadow-sm">
           <div class="card-body">
             <h2 class="h6">Ganti nomor HP</h2>
-            <p class="small text-secondary">Kode dikirim dari WhatsApp nomor HP yang baru untuk mengonfirmasinya.</p>
+            <p class="small text-secondary">Kode dikirim dari WhatsApp atau Telegram nomor HP yang baru untuk mengonfirmasinya.</p>
             <form id="changeForm" novalidate>
               <div class="mb-3">
                 <label class="form-label" for="newPhone">Nomor HP baru</label>

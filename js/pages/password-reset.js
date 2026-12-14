@@ -13,7 +13,7 @@ export async function renderPasswordReset(_params, query) {
           <div class="text-center mb-4">
             <div class="display-6 text-success"><i class="fa-solid fa-key"></i></div>
             <h1 class="h4 mt-2 mb-0">Lupa password</h1>
-            <p class="text-secondary small mb-0">Buat password baru, lalu kirim kode dari WhatsApp nomor HP akun Anda.</p>
+            <p class="text-secondary small mb-0">Buat password baru, lalu kirim kode dari WhatsApp atau Telegram nomor HP akun Anda.</p>
           </div>
           <div id="resetError"></div>
           <form id="resetForm" novalidate>
@@ -97,7 +97,7 @@ export async function renderPasswordReset(_params, query) {
     } catch (error) {
       showForm();
       $('#resetError').innerHTML = String(alertBox(error.status === 410
-        ? 'Kode sudah kedaluwarsa sebelum pesan WhatsApp Anda kami terima. Pastikan dikirim dari nomor HP akun, lalu minta kode baru.'
+        ? 'Kode sudah kedaluwarsa sebelum pesan Anda kami terima. Pastikan dikirim dari nomor HP akun, lalu minta kode baru.'
         : errorMessage(error)));
     }
   });

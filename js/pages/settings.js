@@ -72,6 +72,11 @@ export async function renderSettings(_params, _query, isCurrent) {
             <div class="invalid-feedback">Wajib diisi.</div>
           </div>
           <div class="col-md-6">
+            <label class="form-label" for="telegram_phone_number">Nomor Telegram</label>
+            <input class="form-control" id="telegram_phone_number" name="telegram_phone_number" type="tel" value="${s.telegram_phone_number ?? ''}" placeholder="+62812…">
+            <div class="form-text">Untuk "Hubungi Kami" di aplikasi pembeli saat kode dikirim lewat Telegram${s.messaging_channel === 'telegram' ? html` <span class="badge text-bg-primary">aktif</span>` : ''}. Boleh kosong.</div>
+          </div>
+          <div class="col-md-6">
             <label class="form-label" for="privacy_policy_url">URL kebijakan privasi</label>
             <input class="form-control" id="privacy_policy_url" name="privacy_policy_url" type="url" required value="${s.privacy_policy_url ?? ''}" placeholder="https://…">
             <div class="invalid-feedback">Wajib diisi dengan URL http(s).</div>
@@ -98,7 +103,7 @@ export async function renderSettings(_params, _query, isCurrent) {
               </div>
             </div>
           </div>
-          <div class="col-12">${toggle('otp_required_for_login', 'Wajib kode WhatsApp saat masuk (penjual & pembeli)', s.otp_required_for_login)}</div>
+          <div class="col-12">${toggle('otp_required_for_login', `Wajib kode ${s.messaging_channel === 'telegram' ? 'Telegram' : 'WhatsApp'} saat masuk (penjual & pembeli)`, s.otp_required_for_login)}</div>
           ${numberField('deleted_mobile_phone_block_in_days', 'Blokir nomor HP akun yang dihapus', s.deleted_mobile_phone_block_in_days, { suffix: 'hari', help: 'Selama ini, nomor HP pembeli yang menghapus akunnya tidak bisa dipakai mendaftar lagi. 0 = tidak diblokir.' })}
         </div>`)}
 
@@ -243,6 +248,7 @@ function collect(form, current) {
   return {
     ...current,
     whatsapp_phone_number: f.whatsapp_phone_number.value.trim(),
+    telegram_phone_number: f.telegram_phone_number.value.trim(),
     bank_account_number: f.bank_account_number.value.trim(),
     bank_account_holder: f.bank_account_holder.value.trim(),
     privacy_policy_url: f.privacy_policy_url.value.trim(),

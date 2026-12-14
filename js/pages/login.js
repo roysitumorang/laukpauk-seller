@@ -67,7 +67,7 @@ export async function renderLogin(_params, query) {
     const unlockUrl = `#/unlock?login=${encodeURIComponent(form.login.value.trim())}`;
     $('#loginError').innerHTML = String(message === 'your account has been locked due to too many failed attempts'
       ? alertBox(html`Akun Anda terkunci karena terlalu banyak percobaan masuk yang gagal.
-          <a class="alert-link" href="${unlockUrl}">Buka kunci lewat WhatsApp</a>.`, 'warning')
+          <a class="alert-link" href="${unlockUrl}">Buka kunci dengan kode</a>.`, 'warning')
       : alertBox(message === 'you have one more attempt before your account is locked'
         ? 'Username atau password salah. Satu kali lagi gagal, akun Anda akan terkunci.'
         : message));
@@ -101,7 +101,7 @@ export async function renderLogin(_params, query) {
       if (error.status === 410 || error.status === 422) {
         hideWhatsappCode(otpStep);
         $('#newOtp').classList.remove('d-none');
-        $('#loginError').innerHTML = String(alertBox('Kode sudah kedaluwarsa sebelum pesan WhatsApp Anda kami terima. Pastikan dikirim dari nomor HP akun, lalu minta kode baru.'));
+        $('#loginError').innerHTML = String(alertBox('Kode sudah kedaluwarsa sebelum pesan Anda kami terima. Pastikan dikirim dari nomor HP akun, lalu minta kode baru.'));
       } else {
         showPassword();
         showError(errorMessage(error));

@@ -12,7 +12,7 @@ export async function renderUnlock(_params, query) {
           <div class="text-center mb-4">
             <div class="display-6 text-warning"><i class="fa-solid fa-lock"></i></div>
             <h1 class="h4 mt-2 mb-0">Buka kunci akun</h1>
-            <p class="text-secondary small mb-0">Buka kunci dengan mengirim kode dari WhatsApp nomor HP akun Anda.</p>
+            <p class="text-secondary small mb-0">Buka kunci dengan mengirim kode dari WhatsApp atau Telegram nomor HP akun Anda.</p>
           </div>
           <div id="unlockError"></div>
           <form id="unlockForm" novalidate>
@@ -79,7 +79,7 @@ export async function renderUnlock(_params, query) {
     } catch (error) {
       showForm();
       $('#unlockError').innerHTML = String(alertBox(error.status === 410
-        ? 'Kode sudah kedaluwarsa sebelum pesan WhatsApp Anda kami terima. Pastikan dikirim dari nomor HP akun, lalu minta kode baru.'
+        ? 'Kode sudah kedaluwarsa sebelum pesan Anda kami terima. Pastikan dikirim dari nomor HP akun, lalu minta kode baru.'
         : errorMessage(error)));
     }
   });
