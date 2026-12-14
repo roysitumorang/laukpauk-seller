@@ -22,6 +22,7 @@ import { renderRecipeDetail } from './pages/recipe-detail.js';
 import { renderNotifications } from './pages/notifications.js';
 import { renderInbox } from './pages/inbox.js';
 import { setBadge, watchBadge } from './badge.js';
+import { startEvents, stopEvents } from './events.js';
 import { renderBuyerPoints } from './pages/buyer-points.js';
 import { renderSearchMisses, renderSearchSynonyms } from './pages/search.js';
 import { renderPayouts } from './pages/payouts.js';
@@ -78,6 +79,7 @@ guard((path) => {
     pushStarted = true;
     startPush();
     watchBadge();
+    startEvents();
   }
   document.getElementById('app').focus({ preventScroll: true });
   return true;
@@ -122,6 +124,7 @@ setUnauthorizedHandler(() => {
   if (!onLogin) forgetPush();
   clearSession();
   setBadge(0);
+  stopEvents();
   pushStarted = false;
   if (onLogin) return;
   showChrome(false);
@@ -148,6 +151,7 @@ $('#changePassword').addEventListener('click', async () => {
   if (!(await ownPasswordForm())) return;
   clearSession();
   setBadge(0);
+  stopEvents();
   pushStarted = false;
   navigate('/login');
   toast('Kata sandi Anda diganti. Silakan masuk lagi dengan kata sandi baru.');
@@ -160,6 +164,7 @@ $('#signOut').addEventListener('click', async () => {
   ]);
   clearSession();
   setBadge(0);
+  stopEvents();
   pushStarted = false;
   navigate('/login');
 });

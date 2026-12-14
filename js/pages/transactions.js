@@ -1,4 +1,5 @@
 import { api } from '../api.js';
+import { reloadOnEvents } from '../events.js';
 import { dateTime, fromDate, number, phone, rupiah } from '../format.js';
 import { currentQuery, navigate, setQuery } from '../router.js';
 import {
@@ -82,6 +83,8 @@ export async function renderTransactions(_params, query, isCurrent) {
     return;
   }
   if (!isCurrent()) return;
+  // a new or changed order shows at once
+  reloadOnEvents(isCurrent, () => renderTransactions(_params, currentQuery(), isCurrent));
   const rows = data?.rows ?? [];
   const filtered = q || status !== '' || from || to;
 
@@ -181,6 +184,8 @@ export async function renderTransaction({ id }, _query, isCurrent) {
   const items = t.items ?? [];
   const revised = isRevised(t);
   const reload = () => renderTransaction({ id }, _query, isCurrent);
+  // the buyer paid, asked to cancel, received or complained: shown at once
+  reloadOnEvents(isCurrent, reload, (data) => data?.id === id);
 
   const actions = [];
   if (t.sub_status === STATUS.CANCELLATION_REQUESTED) {

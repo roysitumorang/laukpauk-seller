@@ -3,13 +3,16 @@
 // marks them all read. The bell badge follows.
 import { api } from '../api.js';
 import { refreshBadge } from '../badge.js';
+import { reloadOnEvents } from '../events.js';
 import { dateTime } from '../format.js';
 import { currentQuery, navigate, setQuery } from '../router.js';
 import { html, loading, mount, onPageClick, pageError, pagination, runAction } from '../ui.js';
 
 const PATH = '/v1/seller/notifications';
 
-export async function renderInbox() {
+export async function renderInbox(_params, _query, isCurrent) {
+  // a new notification shows at once (isCurrent: the router's, while this showing lasts)
+  if (typeof isCurrent === 'function') reloadOnEvents(isCurrent, () => renderInbox(_params, currentQuery(), isCurrent));
   const query = currentQuery();
   const unreadOnly = query.get('unread') === 'true';
   const page = Number(query.get('page')) || 1;
