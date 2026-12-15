@@ -1,12 +1,13 @@
 MINIFY ?= minify
 DIST   ?= dist
-# the Go server (main.go): `make run` builds it, stops the running one and starts it in the background, on PORT
-# from .env (copy .env.sample); `make run PORT=4001` overrides it
+# the Go server (main.go): `make run` minifies the app into $(DIST), builds the server, stops the running one and starts
+# it in the background serving $(DIST), on PORT from .env (copy .env.sample); `make run PORT=4001` overrides it and
+# `make run DIR=.` serves the unminified sources
 -include .env
 PORT   ?= 3001
 BIN    ?= laukpauk-seller
 ADDR   ?= 127.0.0.1:$(PORT)
-DIR    ?= .
+DIR    ?= $(DIST)
 PID    ?= .server.pid
 LOG    ?= server.log
 
@@ -30,8 +31,9 @@ clean:
 build:
 	@go build -o $(BIN) .
 
-# build, stop the running server, start the new one detached (it outlives the terminal); output goes to $(LOG)
-run: build stop
+# minify (unless DIR=. serves the sources), build, stop the running server, start the new one detached (it outlives
+# the terminal); output goes to $(LOG)
+run: $(if $(filter $(DIST),$(DIR)),minify) build stop
 	@nohup ./$(BIN) -addr $(ADDR) -dir $(DIR) >> $(LOG) 2>&1 & echo $$! > $(PID)
 	@sleep 1
 	@if kill -0 $$(cat $(PID)) 2>/dev/null; then \

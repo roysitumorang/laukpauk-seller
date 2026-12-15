@@ -44,13 +44,13 @@ The Firebase web config and the VAPID key live in `config.js` (`firebase`, `vapi
 
 ## Running locally
 
-With Go installed, `make run` builds the small server in `main.go` (standard library only), stops the one already running and starts the new one in the background, where it keeps running after you log out:
+With Go and `minify` installed, `make run` minifies the app into `dist/`, builds the small server in `main.go` (standard library only), stops the one already running and starts the new one in the background serving `dist/`, where it keeps running after you log out:
 
 ```sh
 cp .env.sample .env                        # once: PORT=3001
-make run                                   # 127.0.0.1:$PORT from .env, serving this folder
+make run                                   # 127.0.0.1:$PORT from .env, serving the minified dist/
 make run PORT=8080                         # another port, this time only
-make run DIR=dist                          # the minified build (make minify first)
+make run DIR=.                             # the unminified sources, for debugging
 make stop
 ```
 
