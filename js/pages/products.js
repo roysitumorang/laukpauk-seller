@@ -139,8 +139,9 @@ async function productForm(product) {
       </div>
       <div class="d-flex flex-wrap gap-4 mb-3">
         <div class="form-check form-switch">
-          <input class="form-check-input" type="checkbox" role="switch" id="productReadyStock" name="ready_stock" ${product?.ready_stock ?? true ? 'checked' : ''}>
+          <input class="form-check-input" type="checkbox" role="switch" id="productReadyStock" name="ready_stock" ${product?.ready_stock ? 'checked' : ''} ${editing ? '' : 'disabled'}>
           <label class="form-check-label" for="productReadyStock">Stok tersedia</label>
+          ${editing ? raw('') : html`<div class="form-text">Tambahkan varian dulu, lalu aktifkan stok.</div>`}
         </div>
         <div class="form-check form-switch">
           <input class="form-check-input" type="checkbox" role="switch" id="productPinned" name="pinned" ${product?.pinned ? 'checked' : ''}>
