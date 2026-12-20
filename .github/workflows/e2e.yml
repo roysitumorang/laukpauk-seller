@@ -1,0 +1,24 @@
+# The E2E tests on every push to dev: laukpauk's suite (laukpauk/e2e) runs this commit of the seller app against
+# laukpauk's dev. The suite and how to add a step: https://github.com/roysitumorang/laukpauk/tree/dev/e2e
+name: e2e
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "E2E_ONLY: a regular expression on step names; empty runs every step"
+        required: false
+        default: ""
+      backend_ref:
+        description: laukpauk branch or commit
+        required: false
+        default: dev
+permissions:
+  contents: read
+jobs:
+  e2e:
+    uses: roysitumorang/laukpauk/.github/workflows/e2e.yml@dev
+    with:
+      only: ${{ inputs.only || '' }}
+      backend_ref: ${{ inputs.backend_ref || 'dev' }}
