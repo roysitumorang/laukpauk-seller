@@ -108,3 +108,11 @@ body {
 .dashboard-chart .bar-negative { fill: var(--bs-danger); }
 .dashboard-chart .axis { stroke: var(--bs-border-color); }
 .dashboard-chart .bar-label { font-size: 11px; fill: var(--bs-secondary-color); }
+
+/* formModal() puts a form between .modal-content and .modal-body; it has to pass the height limit on, or the body
+   doesn't scroll and a long form's submit button is cut off */
+.modal-dialog-scrollable .modal-content > form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
