@@ -138,6 +138,10 @@ export function formModal({ title, body, submitText = 'Simpan', size = '', onSub
       event.preventDefault();
       if (!form.checkValidity()) {
         form.classList.add('was-validated');
+        // it may be scrolled out of view, and then the submit button would seem to do nothing
+        const invalid = form.querySelector('input:invalid,select:invalid,textarea:invalid');
+        invalid?.focus({ preventScroll: true });
+        invalid?.scrollIntoView({ block: 'center' });
         return;
       }
       errorHolder.innerHTML = '';

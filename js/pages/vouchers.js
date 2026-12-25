@@ -182,6 +182,9 @@ function excludedProductsPicker(form, row) {
     } catch (err) {
       results.innerHTML = html`<div class="list-group-item text-danger">${errorMessage(err)}</div>`.toString();
     }
+    // the results may open below the form's visible part; where both don't fit, the search field stays in view
+    results.scrollIntoView({ block: 'nearest' });
+    search.scrollIntoView({ block: 'nearest' });
   });
   search.addEventListener('input', find);
   search.addEventListener('keydown', (event) => {
